@@ -1,6 +1,6 @@
 package com.springsecurity.springsecurity.service;
 
-import com.springsecurity.springsecurity.dto.AddDoctorResponse;
+import com.springsecurity.springsecurity.dto.AddDoctorResponseDto;
 import com.springsecurity.springsecurity.dto.DoctorResponseDto;
 
 import java.util.List;
@@ -11,11 +11,11 @@ public interface DoctorResponseService {
 
     DoctorResponseDto getDoctorResponseById(Long id);
 
-    DoctorResponseDto createNewDoctorResponse(AddDoctorResponse addDoctorResponse);
+    DoctorResponseDto createNewDoctorResponse(AddDoctorResponseDto addDoctorResponseDto);
 
     void deleteDoctorResponseById(Long id);
 
-    DoctorResponseDto updateDoctorResponse(Long id, AddDoctorResponse addDoctorResponse);
+    DoctorResponseDto updateDoctorResponse(Long id, AddDoctorResponseDto addDoctorResponseDto);
 
     DoctorResponseDto updatePartialDoctorResponse(Long id, Map<String, Object> updates);
 }

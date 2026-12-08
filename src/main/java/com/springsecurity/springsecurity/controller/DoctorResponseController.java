@@ -1,6 +1,6 @@
 package com.springsecurity.springsecurity.controller;
 
-import com.springsecurity.springsecurity.dto.AddDoctorResponse;
+import com.springsecurity.springsecurity.dto.AddDoctorResponseDto;
 import com.springsecurity.springsecurity.dto.DoctorResponseDto;
 import com.springsecurity.springsecurity.service.DoctorResponseService;
 import lombok.RequiredArgsConstructor;
@@ -37,8 +37,8 @@ public class DoctorResponseController {
     }
 
     @PostMapping
-    public ResponseEntity<DoctorResponseDto> addDoctorResponse(@RequestBody AddDoctorResponse addDoctorResponse) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(doctorResponseService.createNewDoctorResponse(addDoctorResponse));
+    public ResponseEntity<DoctorResponseDto> addDoctorResponse(@RequestBody AddDoctorResponseDto addDoctorResponseDto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(doctorResponseService.createNewDoctorResponse(addDoctorResponseDto));
     }
 
     @DeleteMapping("/{id}")
@@ -49,8 +49,8 @@ public class DoctorResponseController {
 
     @PutMapping("/{id}")
     public ResponseEntity<DoctorResponseDto> updateDoctorResponse(@PathVariable Long id,
-                                                                  @RequestBody AddDoctorResponse addDoctorResponse) {
-        return ResponseEntity.ok(doctorResponseService.updateDoctorResponse(id, addDoctorResponse));
+                                                                  @RequestBody AddDoctorResponseDto addDoctorResponseDto) {
+        return ResponseEntity.ok(doctorResponseService.updateDoctorResponse(id, addDoctorResponseDto));
     }
 
     @PatchMapping("/{id}")

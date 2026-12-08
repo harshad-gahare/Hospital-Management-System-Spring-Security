@@ -1,6 +1,6 @@
 package com.springsecurity.springsecurity.service.impl;
 
-import com.springsecurity.springsecurity.dto.AddDoctorResponse;
+import com.springsecurity.springsecurity.dto.AddDoctorResponseDto;
 import com.springsecurity.springsecurity.dto.DoctorResponseDto;
 import com.springsecurity.springsecurity.entity.DoctorResponse;
 import com.springsecurity.springsecurity.repository.DoctorResponseRepository;
@@ -36,8 +36,8 @@ public class DoctorResponseServiceImpl implements DoctorResponseService {
     }
 
     @Override
-    public DoctorResponseDto createNewDoctorResponse(AddDoctorResponse addDoctorResponse) {
-        DoctorResponse newDoctorResponse = modelMapper.map(addDoctorResponse, DoctorResponse.class);
+    public DoctorResponseDto createNewDoctorResponse(AddDoctorResponseDto addDoctorResponseDto) {
+        DoctorResponse newDoctorResponse = modelMapper.map(addDoctorResponseDto, DoctorResponse.class);
         DoctorResponse doctorResponse = doctorResponseRepository.save(newDoctorResponse);
         return modelMapper.map(doctorResponse, DoctorResponseDto.class);
     }
@@ -51,11 +51,11 @@ public class DoctorResponseServiceImpl implements DoctorResponseService {
     }
 
     @Override
-    public DoctorResponseDto updateDoctorResponse(Long id, AddDoctorResponse addDoctorResponse) {
+    public DoctorResponseDto updateDoctorResponse(Long id, AddDoctorResponseDto addDoctorResponseDto) {
         DoctorResponse doctorResponse = doctorResponseRepository
                 .findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Doctor Response not found with Id: "+ id));
-        modelMapper.map(addDoctorResponse, doctorResponse);
+        modelMapper.map(addDoctorResponseDto, doctorResponse);
 
         doctorResponse = doctorResponseRepository.save(doctorResponse);
         return modelMapper.map(doctorResponse, DoctorResponseDto.class);

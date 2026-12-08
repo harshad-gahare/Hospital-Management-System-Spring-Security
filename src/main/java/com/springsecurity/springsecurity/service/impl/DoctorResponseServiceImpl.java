@@ -1,6 +1,5 @@
 package com.springsecurity.springsecurity.service.impl;
 
-import com.springsecurity.springsecurity.config.MapperConfig;
 import com.springsecurity.springsecurity.dto.AddDoctorResponse;
 import com.springsecurity.springsecurity.dto.DoctorResponseDto;
 import com.springsecurity.springsecurity.entity.DoctorResponse;
@@ -11,6 +10,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -48,5 +48,42 @@ public class DoctorResponseServiceImpl implements DoctorResponseService {
             throw new IllegalArgumentException("Doctor response not found for Id: "+ id);
         }
         doctorResponseRepository.deleteById(id);
+    }
+
+    @Override
+    public DoctorResponseDto updateDoctorResponse(Long id, AddDoctorResponse addDoctorResponse) {
+        DoctorResponse doctorResponse = doctorResponseRepository
+                .findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Doctor Response not found with Id: "+ id));
+        modelMapper.map(addDoctorResponse, doctorResponse);
+
+        doctorResponse = doctorResponseRepository.save(doctorResponse);
+        return modelMapper.map(doctorResponse, DoctorResponseDto.class);
+    }
+
+    @Override
+    public DoctorResponseDto updatePartialDoctorResponse(Long id, Map<String, Object> updates) {
+        DoctorResponse doctorResponse = doctorResponseRepository
+                .findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Doctor Response not found with Id: "+ id));
+
+        updates.forEach((field, value) -> {
+            switch(field) {
+                case "name":
+                    doctorResponse.setName((String) value);
+                    break;
+                case "email":
+                    doctorResponse.setEmail((String) value);
+                    break;
+                case "specialization":
+                    doctorResponse.setSpecialization((String) value);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Field is not supported");
+            }
+        });
+
+        DoctorResponse updatedDoctorResponse = doctorResponseRepository.save(doctorResponse);
+        return modelMapper.map(updatedDoctorResponse, DoctorResponseDto.class);
     }
 }

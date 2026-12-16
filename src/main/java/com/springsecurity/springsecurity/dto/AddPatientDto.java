@@ -10,8 +10,7 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class PatientResponseDto {
-    private Long id;
+public class AddPatientDto {
     private String name;
     private String gender;
     private LocalDate birthDate;

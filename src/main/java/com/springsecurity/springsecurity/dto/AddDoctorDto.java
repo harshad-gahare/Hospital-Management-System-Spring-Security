@@ -3,7 +3,7 @@ package com.springsecurity.springsecurity.dto;
 import lombok.Data;
 
 @Data
-public class AddDoctorResponseDto {
+public class AddDoctorDto {
     private String name;
     private String specialization;
     private String email;

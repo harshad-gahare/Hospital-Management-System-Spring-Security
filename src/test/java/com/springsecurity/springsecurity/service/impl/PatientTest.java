@@ -1,8 +1,8 @@
 package com.springsecurity.springsecurity.service.impl;
 
-import com.springsecurity.springsecurity.entity.PatientResponse;
+import com.springsecurity.springsecurity.entity.Patient;
 import com.springsecurity.springsecurity.entity.type.BloodGroupType;
-import com.springsecurity.springsecurity.repository.PatientResponseRepository;
+import com.springsecurity.springsecurity.repository.PatientRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,19 +13,19 @@ import org.springframework.data.domain.Sort;
 import java.util.List;
 
 @SpringBootTest
-public class PatientResponseTest {
+public class PatientTest {
 
     @Autowired
-    private PatientResponseRepository patientResponseRepository;
+    private PatientRepository patientRepository;
 
     @Test
     public void testGetPatientByBloodGroup() {
-        List<PatientResponse> patientResponses = patientResponseRepository
+        List<Patient> patientRespons = patientRepository
                 .findPatientByBloodGroup(BloodGroupType.AB_POSITIVE);
 
         System.out.println("\n==============================================");
 
-        for(PatientResponse pr: patientResponses)
+        for(Patient pr: patientRespons)
             System.out.println(pr.getBloodGroup() +" | "+ pr.getId() +" | "+ pr.getName() +" | "+ pr.getGender() +" | "+ pr.getBirthDate());
 
         System.out.println("==============================================\n");
@@ -33,7 +33,7 @@ public class PatientResponseTest {
 
     @Test
     public void testGroupPatientsByBloodGroup() {
-        List<Object[]> patientResponses = patientResponseRepository.groupPatientsByBloodGroup();
+        List<Object[]> patientResponses = patientRepository.groupPatientsByBloodGroup();
 
         for (Object[] object: patientResponses)
             System.out.println(object[0] +" | "+ object[1]);
@@ -41,7 +41,7 @@ public class PatientResponseTest {
 
     @Test
     public void testUpdatePatientNameById() {
-        int count = patientResponseRepository.updateNameWithId("Sam", 2L);
+        int count = patientRepository.updateNameWithId("Sam", 2L);
 
         System.out.println("\n==============================================");
         System.out.println("Number of rows updated: "+count);
@@ -51,11 +51,11 @@ public class PatientResponseTest {
     @Test
     public void testPagination(){
         //Page<PatientResponse> patientResponses = patientResponseRepository.getAllPagination(PageRequest.of(1,4));
-        Page<PatientResponse> patientResponses = patientResponseRepository.getAllPagination(
+        Page<Patient> patientResponses = patientRepository.getAllPagination(
                 PageRequest.of(0,4, Sort.by("name"))
         );
 
-        for(PatientResponse pr: patientResponses)
+        for(Patient pr: patientResponses)
             System.out.println(pr.getBloodGroup() +" | "+ pr.getId() +" | "+ pr.getName() +" | "+ pr.getGender() +" | "+ pr.getBirthDate());
     }
 

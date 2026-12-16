@@ -1,9 +1,9 @@
 package com.springsecurity.springsecurity.repository;
 
-import com.springsecurity.springsecurity.entity.DoctorResponse;
+import com.springsecurity.springsecurity.entity.Doctor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface DoctorResponseRepository extends JpaRepository<DoctorResponse, Long> {
+public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 }

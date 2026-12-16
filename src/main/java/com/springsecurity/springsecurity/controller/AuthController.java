@@ -2,6 +2,7 @@ package com.springsecurity.springsecurity.controller;
 
 import com.springsecurity.springsecurity.dto.LoginRequestDto;
 import com.springsecurity.springsecurity.dto.LoginResponseDto;
+import com.springsecurity.springsecurity.dto.RefreshTokenRequestDTO;
 import com.springsecurity.springsecurity.dto.SignupResponseDto;
 import com.springsecurity.springsecurity.service.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,11 @@ public class AuthController {
     @PostMapping("/signup")
     public ResponseEntity<SignupResponseDto> signup(@RequestBody LoginRequestDto signupRequestDto) {
         return ResponseEntity.ok(authService.signup(signupRequestDto));
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<LoginResponseDto> refreshToken(@RequestBody RefreshTokenRequestDTO refreshTokenRequestDTO) {
+        return ResponseEntity.ok(authService.refreshToken(refreshTokenRequestDTO));
     }
 
 }

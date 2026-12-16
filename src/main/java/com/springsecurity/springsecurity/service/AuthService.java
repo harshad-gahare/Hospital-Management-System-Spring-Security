@@ -2,17 +2,21 @@ package com.springsecurity.springsecurity.service;
 
 import com.springsecurity.springsecurity.dto.LoginRequestDto;
 import com.springsecurity.springsecurity.dto.LoginResponseDto;
+import com.springsecurity.springsecurity.dto.RefreshTokenRequestDTO;
 import com.springsecurity.springsecurity.dto.SignupResponseDto;
+import com.springsecurity.springsecurity.entity.RefreshToken;
 import com.springsecurity.springsecurity.entity.User;
 import com.springsecurity.springsecurity.repository.UserRepository;
 import com.springsecurity.springsecurity.security.AuthUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -21,6 +25,7 @@ public class AuthService {
     private final AuthUtil authUtil;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final RefreshTokenService refreshTokenService;
 
     public LoginResponseDto login(LoginRequestDto loginRequestDto) {
         Authentication authentication = authenticationManager.authenticate(
@@ -29,9 +34,10 @@ public class AuthService {
 
         User user = (User) authentication.getPrincipal();
 
-        String token = authUtil.generateAccessToken(user);
+        String accessToken = authUtil.generateAccessToken(user);
+        RefreshToken refreshToken = refreshTokenService.createRefreshToken(user.getUsername());
 
-        return new LoginResponseDto(token, user.getId());
+        return new LoginResponseDto(accessToken, refreshToken.getToken(), user.getId());
     }
 
     public SignupResponseDto signup(LoginRequestDto signupRequestDto) {
@@ -45,5 +51,22 @@ public class AuthService {
         );
 
         return new SignupResponseDto(user.getId(), user.getUsername());
+    }
+
+    public LoginResponseDto refreshToken(RefreshTokenRequestDTO refreshTokenRequestDTO) {
+        log.info("Requesting new JWT token with refresh token: {}", refreshTokenRequestDTO.getRefreshToken());
+
+        RefreshToken verifiedToken = refreshTokenService.verifyRefreshToken(refreshTokenRequestDTO.getRefreshToken());
+
+        User user = User.builder()
+                .username(verifiedToken.getUser().getUsername())
+                .password(verifiedToken.getUser().getPassword())
+                .id(verifiedToken.getUser().getId())
+                .build();
+
+        String newAccessToken = authUtil.generateAccessToken(user);
+        RefreshToken newRefreshToken = refreshTokenService.rotateRefreshToken(verifiedToken);
+
+        return new LoginResponseDto(newAccessToken, newRefreshToken.getToken(), user.getId());
     }
 }

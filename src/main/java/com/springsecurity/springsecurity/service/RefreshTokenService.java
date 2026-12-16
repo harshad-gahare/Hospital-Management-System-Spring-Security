@@ -5,7 +5,6 @@ import com.springsecurity.springsecurity.entity.User;
 import com.springsecurity.springsecurity.repository.RefreshTokenRepository;
 import com.springsecurity.springsecurity.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -25,11 +24,12 @@ public class RefreshTokenService {
     public RefreshToken createRefreshToken(String username) {
         User user = userRepository.findByUsername(username).orElseThrow();
 
-        RefreshToken refreshToken = new RefreshToken();
-        refreshToken.setToken(UUID.randomUUID().toString());
-        refreshToken.setExpiryDate(LocalDateTime.now().plusDays(refreshTokenExpiryDays));
-        refreshToken.setRevoked(false);
-        refreshToken.setUser(user);
+        RefreshToken refreshToken = RefreshToken.builder()
+                .token(UUID.randomUUID().toString())
+                .expiryDate(LocalDateTime.now().plusDays(refreshTokenExpiryDays))
+                .revoked(false)
+                .user(user)
+                .build();
 
         return refreshTokenRepository.save(refreshToken);
     }

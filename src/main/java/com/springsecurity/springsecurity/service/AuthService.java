@@ -2,7 +2,7 @@ package com.springsecurity.springsecurity.service;
 
 import com.springsecurity.springsecurity.dto.LoginRequestDto;
 import com.springsecurity.springsecurity.dto.LoginResponseDto;
-import com.springsecurity.springsecurity.dto.RefreshTokenRequestDTO;
+import com.springsecurity.springsecurity.dto.RefreshTokenRequestDto;
 import com.springsecurity.springsecurity.dto.SignupResponseDto;
 import com.springsecurity.springsecurity.entity.RefreshToken;
 import com.springsecurity.springsecurity.entity.User;
@@ -27,19 +27,6 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final RefreshTokenService refreshTokenService;
 
-    public LoginResponseDto login(LoginRequestDto loginRequestDto) {
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginRequestDto.getUsername(), loginRequestDto.getPassword())
-        );
-
-        User user = (User) authentication.getPrincipal();
-
-        String accessToken = authUtil.generateAccessToken(user);
-        RefreshToken refreshToken = refreshTokenService.createRefreshToken(user.getUsername());
-
-        return new LoginResponseDto(accessToken, refreshToken.getToken(), user.getId());
-    }
-
     public SignupResponseDto signup(LoginRequestDto signupRequestDto) {
         User user = userRepository.findByUsername(signupRequestDto.getUsername()).orElse(null);
         if(user != null) throw new IllegalArgumentException("User already exist!");
@@ -53,10 +40,23 @@ public class AuthService {
         return new SignupResponseDto(user.getId(), user.getUsername());
     }
 
-    public LoginResponseDto refreshToken(RefreshTokenRequestDTO refreshTokenRequestDTO) {
-        log.info("Requesting new JWT token with refresh token: {}", refreshTokenRequestDTO.getRefreshToken());
+    public LoginResponseDto login(LoginRequestDto loginRequestDto) {
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(loginRequestDto.getUsername(), loginRequestDto.getPassword())
+        );
 
-        RefreshToken verifiedToken = refreshTokenService.verifyRefreshToken(refreshTokenRequestDTO.getRefreshToken());
+        User user = (User) authentication.getPrincipal();
+
+        String accessToken = authUtil.generateAccessToken(user);
+        RefreshToken refreshToken = refreshTokenService.createRefreshToken(user.getUsername());
+
+        return new LoginResponseDto(accessToken, refreshToken.getToken(), user.getId());
+    }
+
+    public LoginResponseDto refreshToken(RefreshTokenRequestDto refreshTokenRequestDto) {
+        log.info("Requesting new JWT token with refresh token: {}", refreshTokenRequestDto.getRefreshToken());
+
+        RefreshToken verifiedToken = refreshTokenService.verifyRefreshToken(refreshTokenRequestDto.getRefreshToken());
 
         User user = User.builder()
                 .username(verifiedToken.getUser().getUsername())
